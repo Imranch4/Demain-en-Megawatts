@@ -10,7 +10,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
 - [x] 1. Besoin ([détails](docs/01_besoin.md))
-- [ ] 2. Faisabilité
+- [x] 2. Faisabilité ([détails](docs/02_faisabilite.md))
 - [ ] 3. Cahier des charges
 - [ ] 4. Architecture
 - [ ] 5. Organisation
@@ -27,8 +27,15 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env
+.venv\Scripts\python src\telecharger_donnees.py
 .venv\Scripts\python outils\verifier_poste.py
 .venv\Scripts\python -m pytest -q
 ```
+
+## Sources
+
+- Consommation et prévision : RTE, éCO2mix, via ODRÉ (Licence Ouverte 2.0)
+- Météo : [Weather data by Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+- Jours fériés et vacances scolaires : data.gouv.fr (Licence Ouverte 2.0)
 
 Projet personnel, sans lien officiel avec RTE, Open-Meteo ou data.gouv.fr.

@@ -1,3 +1,6 @@
 databricks-sdk==0.180.0
 python-dotenv==1.2.5
 pytest==9.2.0
+pandas==3.1.2
+requests==2.34.2
+tzdata==2026.6
