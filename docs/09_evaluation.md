@@ -1,6 +1,6 @@
 # Étape 9 : test final
 
-Période : **novembre 2025 à octobre 2026**, soit 8 754 heures jamais utilisées pour construire ou régler le modèle.
+Période : **novembre 2025 à octobre 2026**, soit 8 754 heures jamais utilisées pour choisir ou régler le modèle. Comme en vrai, il réapprend chaque mois avec le passé seulement, jusqu'à trois mois avant (R13).
 
 | Méthode | Erreur moyenne | En % | Écart moyen signé |
 |---|---|---|---|

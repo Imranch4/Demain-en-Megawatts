@@ -1,0 +1,4 @@
+# Seulement pour refaire la vidéo (outils/creer_video.py)
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
+piper-tts==1.9.2
