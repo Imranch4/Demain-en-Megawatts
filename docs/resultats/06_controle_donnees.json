@@ -2,7 +2,7 @@
   "silver.consommation_heure": {
     "lignes_en_trop_ou_en_moins": 0,
     "consommation": {
-      "valeurs_comparees": 26962,
+      "valeurs_comparees": 26966,
       "differences": 0
     },
     "prevision_j1": {
@@ -41,7 +41,7 @@
       "differences": 0
     },
     "consommation_mw": {
-      "valeurs_comparees": 25715,
+      "valeurs_comparees": 25719,
       "differences": 0
     }
   }

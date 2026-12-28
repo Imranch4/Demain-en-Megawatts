@@ -4,6 +4,7 @@ Usage : python src/telecharger_donnees.py [--depuis 2023-12-01]
 Relancer remplace les fichiers. Un fichier n'est remplacé qu'une fois complet.
 """
 import argparse
+import csv
 import datetime as dt
 import json
 import time
@@ -11,6 +12,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
+
+from regles import date_a_prevoir, limite_conso
 
 RACINE = Path(__file__).resolve().parent.parent
 BRUT = RACINE / "data" / "raw"
@@ -91,20 +94,41 @@ def meteo(annee: int) -> str:
     return enregistrer(nom, "\n".join(lignes).encode())
 
 
-def main() -> None:
-    a = argparse.ArgumentParser()
-    a.add_argument("--depuis", default="2023-12-01", type=lambda t: dt.date.fromisoformat(t).isoformat())
-    depuis = a.parse_args().depuis
+def derniere_heure_complete(contenu: str) -> dt.datetime:
+    """Fin de la dernière heure dont les deux demi-heures ont une consommation."""
+    lues = {l["date_heure"] for l in csv.DictReader(contenu.splitlines(), delimiter=";") if l["consommation"]}
+    instants = {dt.datetime.fromisoformat(i) for i in lues}
+    demie = dt.timedelta(minutes=30)
+    return max(i for i in instants if i.minute == 0 and i + demie in instants) + 2 * demie
+
+
+def verifier_fraicheur() -> None:
+    """Échoue si la consommation de la veille n'est pas encore publiée jusqu'à 11 h (R2)."""
+    fin = derniere_heure_complete((BRUT / "eco2mix-national-tr.csv").read_text(encoding="utf-8-sig"))
+    limite = limite_conso(date_a_prevoir(dt.datetime.now(dt.timezone.utc)))
+    print(f"Consommation connue jusqu'à {fin:%d/%m %H:%M} UTC, il faut au moins {limite:%d/%m %H:%M} UTC")
+    if fin < limite:
+        raise RuntimeError("Données de RTE pas encore complètes")
+
+
+def tout_telecharger(depuis: str = "2023-12-01") -> None:
+    annees = range(DEBUT_METEO.year, (dt.date.today() + dt.timedelta(days=1)).year + 1)
     with ThreadPoolExecutor(5) as groupe:
         travaux = [
             groupe.submit(chrono, eco2mix, "eco2mix-national-cons-def", depuis),
             groupe.submit(chrono, eco2mix, "eco2mix-national-tr", depuis),
-            *[groupe.submit(chrono, meteo, a) for a in range(DEBUT_METEO.year, (dt.date.today() + dt.timedelta(days=1)).year + 1)],
+            *[groupe.submit(chrono, meteo, a) for a in annees],
             groupe.submit(chrono, lambda: enregistrer("jours_feries.csv", lire(FERIES))),
             groupe.submit(chrono, lambda: enregistrer("vacances_scolaires.csv", lire(VACANCES, {"delimiter": ";"}))),
         ]
         for t in travaux:
             print(t.result(), flush=True)
+
+
+def main() -> None:
+    a = argparse.ArgumentParser()
+    a.add_argument("--depuis", default="2023-12-01", type=lambda t: dt.date.fromisoformat(t).isoformat())
+    tout_telecharger(a.parse_args().depuis)
 
 
 if __name__ == "__main__":
