@@ -75,4 +75,6 @@ Ces règles sont fixées avant de construire le modèle. Tout changement sera no
 
 ## Modifications
 
-Aucune pour l'instant.
+| Date | Règle | Changement | Raison |
+|---|---|---|---|
+| 28/12/2026 | R9 | Au passage à l'heure d'hiver, les **deux** heures de 2 h restent vides, et pas une seule | Le fichier n'en contient qu'une, et son étiquette est douteuse : de 2021 à 2024, sa consommation ressemble plutôt à celle de la première heure. Cela concerne une nuit par an |

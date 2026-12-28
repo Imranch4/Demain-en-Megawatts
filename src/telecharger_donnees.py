@@ -27,7 +27,8 @@ VILLES = {
     "Rouen": (49.44, 1.10), "Dijon": (47.32, 5.04), "Orleans": (47.90, 1.91),
 }
 # previous_day1 = prévu 24 h avant l'heure visée ; previous_day2 = 48 h avant.
-VARIABLES = ["temperature_2m", "temperature_2m_previous_day1", "temperature_2m_previous_day2"]
+VARIABLES = ["temperature_2m", "temperature_2m_previous_day1", "temperature_2m_previous_day2",
+             "shortwave_radiation_previous_day2", "cloud_cover_previous_day2", "wind_speed_10m_previous_day2"]
 DEBUT_METEO = dt.date(2024, 1, 1)
 
 
@@ -72,21 +73,22 @@ def eco2mix(jeu: str, depuis: str) -> str:
     return enregistrer(f"{jeu}.csv", contenu)
 
 
-def meteo() -> str:
-    """Toutes les villes, une année par requête pour rester sous les limites gratuites."""
-    fin = dt.date.today() + dt.timedelta(days=1)
-    resultat = {nom: [] for nom in VILLES}
-    for annee in range(DEBUT_METEO.year, fin.year + 1):
-        reponse = json.loads(lire(METEO, {
-            "latitude": ",".join(str(v[0]) for v in VILLES.values()),
-            "longitude": ",".join(str(v[1]) for v in VILLES.values()),
-            "hourly": ",".join(VARIABLES), "timezone": "UTC",
-            "start_date": max(DEBUT_METEO, dt.date(annee, 1, 1)).isoformat(),
-            "end_date": min(fin, dt.date(annee, 12, 31)).isoformat(),
-        }))
-        for nom, ville in zip(VILLES, reponse, strict=True):
-            resultat[nom].append(ville["hourly"])
-    return enregistrer("meteo_prevue.json", json.dumps(resultat).encode())
+def meteo(annee: int) -> str:
+    """Toutes les villes pour une année. Une année terminée n'est téléchargée qu'une fois."""
+    nom = f"meteo/meteo_{annee}.jsonl"
+    aujourdhui = dt.date.today()
+    fin = min(aujourdhui + dt.timedelta(days=1), dt.date(annee, 12, 31))
+    # Une semaine de marge : le fichier doit avoir été écrit bien après la fin de l'année.
+    if (BRUT / nom).exists() and dt.date.fromtimestamp((BRUT / nom).stat().st_mtime) > dt.date(annee + 1, 1, 7):
+        return f"{nom} : déjà complet"
+    reponse = json.loads(lire(METEO, {
+        "latitude": ",".join(str(v[0]) for v in VILLES.values()),
+        "longitude": ",".join(str(v[1]) for v in VILLES.values()),
+        "hourly": ",".join(VARIABLES), "timezone": "UTC",
+        "start_date": max(DEBUT_METEO, dt.date(annee, 1, 1)).isoformat(), "end_date": fin.isoformat(),
+    }))
+    lignes = [json.dumps({"ville": v, "hourly": r["hourly"]}) for v, r in zip(VILLES, reponse, strict=True)]
+    return enregistrer(nom, "\n".join(lignes).encode())
 
 
 def main() -> None:
@@ -97,7 +99,7 @@ def main() -> None:
         travaux = [
             groupe.submit(chrono, eco2mix, "eco2mix-national-cons-def", depuis),
             groupe.submit(chrono, eco2mix, "eco2mix-national-tr", depuis),
-            groupe.submit(chrono, meteo),
+            *[groupe.submit(chrono, meteo, a) for a in range(DEBUT_METEO.year, (dt.date.today() + dt.timedelta(days=1)).year + 1)],
             groupe.submit(chrono, lambda: enregistrer("jours_feries.csv", lire(FERIES))),
             groupe.submit(chrono, lambda: enregistrer("vacances_scolaires.csv", lire(VACANCES, {"delimiter": ";"}))),
         ]
