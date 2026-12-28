@@ -1,0 +1,166 @@
+{
+  "consolide": {
+    "lignes": 102332,
+    "debut": "2023-12-01 00:00:00+00:00",
+    "fin": "2026-10-31 22:45:00+00:00",
+    "derniere_consommation": "2026-10-31 22:30:00+00:00",
+    "doublons": 12,
+    "quarts_d_heure_absents": [
+      "2024-10-27 00:00:00+00:00",
+      "2024-10-27 00:15:00+00:00",
+      "2024-10-27 00:30:00+00:00",
+      "2024-10-27 00:45:00+00:00",
+      "2025-10-26 00:00:00+00:00",
+      "2025-10-26 00:15:00+00:00",
+      "2025-10-26 00:30:00+00:00",
+      "2025-10-26 00:45:00+00:00",
+      "2026-10-25 00:00:00+00:00",
+      "2026-10-25 00:15:00+00:00",
+      "2026-10-25 00:30:00+00:00",
+      "2026-10-25 00:45:00+00:00"
+    ],
+    "consommation_vide": [
+      "2025-12-31T23:00:00+00:00"
+    ],
+    "prevision_j1_vide": 0,
+    "consommation_min_max": [
+      30311,
+      90255
+    ],
+    "prevision_j1_min_max": [
+      29000,
+      90500
+    ],
+    "changements_d_heure": {
+      "2024-03-31": {
+        "heures_reelles": 23.0,
+        "heures_dans_le_fichier": 24.0,
+        "heures_differentes": 23.0
+      },
+      "2024-10-27": {
+        "heures_reelles": 25.0,
+        "heures_dans_le_fichier": 24.0,
+        "heures_differentes": 24.0
+      },
+      "2025-03-30": {
+        "heures_reelles": 23.0,
+        "heures_dans_le_fichier": 24.0,
+        "heures_differentes": 23.0
+      },
+      "2025-10-26": {
+        "heures_reelles": 25.0,
+        "heures_dans_le_fichier": 24.0,
+        "heures_differentes": 24.0
+      },
+      "2026-03-29": {
+        "heures_reelles": 23.0,
+        "heures_dans_le_fichier": 24.0,
+        "heures_differentes": 23.0
+      },
+      "2026-10-25": {
+        "heures_reelles": 25.0,
+        "heures_dans_le_fichier": 24.0,
+        "heures_differentes": 24.0
+      }
+    }
+  },
+  "temps_reel": {
+    "lignes": 5664,
+    "debut": "2026-10-31 23:00:00+00:00",
+    "fin": "2026-12-29 22:45:00+00:00",
+    "derniere_consommation": "2026-12-28 16:00:00+00:00",
+    "doublons": 0,
+    "quarts_d_heure_absents": [],
+    "consommation_vide": [],
+    "prevision_j1_vide": 0,
+    "consommation_min_max": [
+      40412,
+      80971
+    ],
+    "prevision_j1_min_max": [
+      40000,
+      80100
+    ],
+    "changements_d_heure": {}
+  },
+  "erreurs_2024": {
+    "regle_simple": {
+      "heures": 8779,
+      "ecart_moyen_signe_mw": -165,
+      "erreur_moyenne_mw": 3228,
+      "erreur_moyenne_pct": 6.04
+    },
+    "rte_veille": {
+      "heures": 8782,
+      "ecart_moyen_signe_mw": -1146,
+      "erreur_moyenne_mw": 1347,
+      "erreur_moyenne_pct": 2.7
+    }
+  },
+  "rte_veille_temps_reel": {
+    "heures": 1385,
+    "ecart_moyen_signe_mw": 199,
+    "erreur_moyenne_mw": 886,
+    "erreur_moyenne_pct": 1.51
+  },
+  "meteo": {
+    "villes": 12,
+    "lignes": 315072,
+    "doublons": 0,
+    "temperature_2m": {
+      "vides": 0,
+      "premiere_valeur": "2024-01-01 00:00:00+00:00",
+      "vides_par_mois": {}
+    },
+    "temperature_2m_previous_day1": {
+      "vides": 5328,
+      "premiere_valeur": "2024-01-19 12:00:00+00:00",
+      "vides_par_mois": {
+        "2024-01": 5328
+      }
+    },
+    "temperature_2m_previous_day2": {
+      "vides": 5616,
+      "premiere_valeur": "2024-01-20 12:00:00+00:00",
+      "vides_par_mois": {
+        "2024-01": 5616
+      }
+    },
+    "ecart_moyen_degres_24h_2024": 0.73,
+    "ecart_moyen_degres_48h_2024": 1.12
+  },
+  "jours_feries": {
+    "2024": 11,
+    "2025": 11,
+    "2026": 11,
+    "2027": 11,
+    "2028": 11
+  },
+  "vacances": {
+    "2023-2024": {
+      "Zone A": 6,
+      "Zone B": 6,
+      "Zone C": 6
+    },
+    "2024-2025": {
+      "Zone A": 6,
+      "Zone B": 6,
+      "Zone C": 6
+    },
+    "2025-2026": {
+      "Zone A": 6,
+      "Zone B": 6,
+      "Zone C": 6
+    },
+    "2026-2027": {
+      "Zone A": 6,
+      "Zone B": 6,
+      "Zone C": 6
+    },
+    "2027-2028": {
+      "Zone A": 6,
+      "Zone B": 6,
+      "Zone C": 6
+    }
+  }
+}
