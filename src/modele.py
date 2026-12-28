@@ -152,3 +152,15 @@ def empreinte(nom: str) -> str:
     """Signature des réglages d'un essai : elle change si un réglage ou une colonne change."""
     contenu = json.dumps([ESSAIS[nom], REGLAGES, CHANGEMENTS], ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(contenu.encode()).hexdigest()[:12]
+
+
+def tirer_des_semaines(erreur_autre: pd.Series, erreur_modele: pd.Series, dates: pd.Series, tirages: int = 1000) -> dict:
+    """R18 : l'avantage résiste-t-il au hasard ? On retire au sort des semaines entières."""
+    semaine = pd.to_datetime(dates).dt.to_period("W")
+    s = pd.DataFrame({"autre": erreur_autre, "modele": erreur_modele}).groupby(semaine).sum().to_numpy()
+    choix = np.random.default_rng(0).integers(0, len(s), (tirages, len(s)))
+    totaux = s[choix].sum(axis=1)
+    baisse = 100 * (1 - totaux[:, 1] / totaux[:, 0])
+    return {"baisse_pct": float(100 * (1 - s[:, 1].sum() / s[:, 0].sum())), "semaines": len(s),
+            "intervalle_95": [float(x) for x in np.quantile(baisse, [0.025, 0.975])],
+            "part_des_tirages_ou_le_modele_gagne": float((baisse > 0).mean())}
