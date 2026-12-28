@@ -1,0 +1,44 @@
+# ---------- Secrets : ne vont JAMAIS sur GitHub ----------
+.env
+.env.*
+!.env.example
+.databrickscfg
+.databricks/
+
+# ---------- Données : trop lourdes, on les retélécharge ----------
+data/
+*.csv
+*.xls
+*.xlsx
+*.zip
+*.parquet
+
+# ---------- Modèles et essais ----------
+models/
+mlruns/
+mlflow.db
+*.joblib
+*.pkl
+
+# ---------- Airflow ----------
+airflow/logs/
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---------- Power BI ----------
+# Le rapport est enregistré au format "projet" (.pbip), lisible par Git.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
+
+# ---------- Système et éditeur ----------
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
