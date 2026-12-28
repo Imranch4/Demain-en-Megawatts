@@ -284,7 +284,7 @@ def page_qualite() -> list:
                                              "Part des heures dans la fourchette (objectif : 80 %)", (col("Jours", "mois"), "Ascending"), teintes([(mes("Erreurs", "Part dans la fourchette"), BLEU)], True))),
         ("lecture", 968, 662, 928, 332, note(
             "Comment lire cette page\n"
-            "• Test final : novembre 2025 à octobre 2026, une année jamais utilisée pour construire le modèle. C'est le résultat à retenir.\n"
+            "• Test final : novembre 2025 à octobre 2026, une année jamais utilisée pour choisir le modèle. C'est le résultat à retenir.\n"
             "• Réglage : l'année qui a servi à choisir le modèle. Ses chiffres sont un peu optimistes.\n"
             "• Suivi réel : les vraies prévisions de chaque jour, depuis le 29 décembre 2026, comparées au temps réel de RTE.\n"
             "• RTE corrigé : sa prévision, moins son écart habituel avec la consommation finale. C'est la comparaison juste. RTE y reste meilleur que notre modèle.", 14)),

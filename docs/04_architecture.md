@@ -85,7 +85,7 @@ Si le PC était éteint à 12 h, le calcul part plus tard. Il se limite aux info
 ## Les accès
 
 - Depuis le PC, la connexion à Databricks se fait par le navigateur.
-- Airflow ne peut pas ouvrir de navigateur. Il utilisera un jeton Databricks (une clé d'accès), créé à l'étape 7 et rangé dans `.env`.
+- Airflow ne peut pas ouvrir de navigateur. Il utilise un jeton Databricks (une clé d'accès), rangé dans `.env`.
 
 ## Ce qui a été vérifié
 
@@ -94,5 +94,5 @@ Si le PC était éteint à 12 h, le calcul part plus tard. Il se limite aux info
 | Connexion du PC à Databricks, requête SQL | Fonctionne |
 | LightGBM et MLflow dans Databricks | Fonctionnent (essai du 28 décembre 2026 : Python 3.11, Spark 4.2.0, LightGBM 4.7.0, MLflow 2.11.4) |
 | Réglage nécessaire | Donner les adresses à MLflow à la main (`databricks` et `databricks-uc`), sinon l'enregistrement échoue |
-| Airflow | Version 3.4.1 disponible, image légère d'environ 300 Mo compressée. **Pas encore essayé** sur ce PC |
-| Jeton Databricks pour Airflow | **Pas encore essayé** |
+| Airflow | Version 3.4.1, essayée à l'[étape 7](07_automatisation.md) : fonctionne, environ 1,1 Go de mémoire |
+| Jeton Databricks pour Airflow | Essayé à l'étape 7 : fonctionne |
