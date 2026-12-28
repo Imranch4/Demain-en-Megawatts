@@ -20,8 +20,9 @@ from connexion import RACINE, client, sql
 
 BRUT = RACINE / "data" / "raw"
 VOLUME = "/Volumes/workspace/megawatts_bronze/fichiers"
-NOTEBOOKS = ["01_bronze", "02_silver", "03_gold", "04_qualite"]
-MODULES = ["regles.py", "variables.py"]
+NOTEBOOKS = ["01_bronze", "02_silver", "03_gold", "04_qualite", "05_prevision"]
+REGLAGE = "reglage_modele"  # lancé à la main : python src/executer.py --sans-depot --depuis reglage_modele
+MODULES = ["regles.py", "variables.py", "modele.py", "modele_fige.json"]
 
 
 def fichiers() -> dict[Path, str]:
@@ -65,19 +66,21 @@ def lancer(w, notebooks: list[str]) -> bool:
         duree = f"{((t.end_time or 0) - (t.start_time or 0)) / 1000:.0f} s"
         texte = json.dumps(json.loads(resultat), ensure_ascii=False, indent=1) if resultat else re.sub(r"\x1b\[[\d;]*m", "", sortie.error or "")[:700]
         print(f"{t.task_key} {etat} {duree}\n{texte}")
+        if t.task_key == REGLAGE and resultat:
+            (RACINE / "docs" / "resultats" / "08_reglage.json").write_text(texte + "\n", encoding="utf-8")
     return reussi
 
 
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--sans-depot", action="store_true")
-    a.add_argument("--depuis", choices=NOTEBOOKS, default=NOTEBOOKS[0])
+    a.add_argument("--depuis", choices=[*NOTEBOOKS, REGLAGE], default=NOTEBOOKS[0])
     a = a.parse_args()
     debut = time.time()
     w = client()
     if not a.sans_depot:
         deposer(w)
-    reussi = lancer(w, NOTEBOOKS[NOTEBOOKS.index(a.depuis):])
+    reussi = lancer(w, [REGLAGE] if a.depuis == REGLAGE else NOTEBOOKS[NOTEBOOKS.index(a.depuis):])
     print(f"Durée totale : {time.time() - debut:.0f} s")
     return 0 if reussi else 1
 

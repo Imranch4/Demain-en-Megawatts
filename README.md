@@ -16,7 +16,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 - [x] 5. Organisation ([détails](docs/05_organisation.md))
 - [x] 6. Données ([détails](docs/06_donnees.md))
 - [x] 7. Automatisation ([détails](docs/07_automatisation.md))
-- [ ] 8. Modèle
+- [x] 8. Modèle ([détails](docs/08_modele.md))
 - [ ] 9. Évaluation
 - [ ] 10. Tableau de bord Power BI
 - [ ] 11. Documentation

@@ -1,0 +1,164 @@
+{
+ "heures": 8756,
+ "resultats": {
+  "règle simple": {
+   "erreur_mw": 3383.9423823663774,
+   "erreur_pct": 6.344313352795136,
+   "ecart_signe_mw": -62.65914801279123
+  },
+  "RTE brut": {
+   "erreur_mw": 1308.14464367291,
+   "erreur_pct": 2.627906238484969,
+   "ecart_signe_mw": -985.2706144358154
+  },
+  "RTE corrigé": {
+   "erreur_mw": 905.4192823031514,
+   "erreur_pct": 1.7870844529656003,
+   "ecart_signe_mw": 53.37226217119245
+  },
+  "1 direct": {
+   "erreur_mw": 1915.6397746276289,
+   "erreur_pct": 3.4354258626741117,
+   "ecart_signe_mw": -1055.1916275844922
+  },
+  "2 écart à la semaine d'avant": {
+   "erreur_mw": 2290.390188064377,
+   "erreur_pct": 4.17649822153131,
+   "ecart_signe_mw": -1071.6686403375875
+  },
+  "3 avec colonnes calculées": {
+   "erreur_mw": 1514.121062396857,
+   "erreur_pct": 2.8807061609313154,
+   "ecart_signe_mw": -113.73008433585966
+  },
+  "4 avec soleil, nuages, vent": {
+   "erreur_mw": 1513.4409200824819,
+   "erreur_pct": 2.8856615335241984,
+   "ecart_signe_mw": -190.5090890612619
+  },
+  "5 sans jour de l'année": {
+   "erreur_mw": 1490.5082240311838,
+   "erreur_pct": 2.845716625001222,
+   "ecart_signe_mw": -177.40966861964438
+  },
+  "6 erreur absolue": {
+   "erreur_mw": 1607.695987151733,
+   "erreur_pct": 3.0000797475992793,
+   "ecart_signe_mw": -277.6530646876731
+  },
+  "7 arbres plus petits": {
+   "erreur_mw": 1521.3919972714812,
+   "erreur_pct": 2.898144222107758,
+   "ecart_signe_mw": -242.8082010825463
+  },
+  "8 tirage de colonnes": {
+   "erreur_mw": 1593.7052726673815,
+   "erreur_pct": 2.9758378833817942,
+   "ecart_signe_mw": -454.9214409190817
+  },
+  "9 droite seule": {
+   "erreur_mw": 1375.3718921296959,
+   "erreur_pct": 2.674694940555073,
+   "ecart_signe_mw": -108.01203774495592
+  },
+  "10 droite puis arbres": {
+   "erreur_mw": 1270.8656439518206,
+   "erreur_pct": 2.448194438340867,
+   "ecart_signe_mw": -189.75145180932918
+  },
+  "11 droite puis petits arbres": {
+   "erreur_mw": 1301.9472529706818,
+   "erreur_pct": 2.5194063087470235,
+   "ecart_signe_mw": -242.312288411917
+  },
+  "12 droite puis peu d'arbres": {
+   "erreur_mw": 1293.6203871465727,
+   "erreur_pct": 2.497159086239191,
+   "ecart_signe_mw": -200.59107054959927
+  }
+ },
+ "choisi": "10 droite puis arbres",
+ "fourchette": {
+  "part_dedans": 0.7971676564641389,
+  "demi_largeur_mw": {
+   "douce": 1457.065472871067,
+   "froide": 2765.618301587008
+  },
+  "part_dedans_par_mois": {
+   "2024-11": 0.88,
+   "2024-12": 0.836,
+   "2025-01": 0.675,
+   "2025-02": 0.879,
+   "2025-03": 0.721,
+   "2025-04": 0.588,
+   "2025-05": 0.806,
+   "2025-06": 0.849,
+   "2025-07": 0.755,
+   "2025-08": 0.793,
+   "2025-09": 0.894,
+   "2025-10": 0.896
+  }
+ },
+ "par_mois": {
+  "2024-11": {
+   "modele": 1465,
+   "regle_simple": 4756,
+   "rte_brut": 1281
+  },
+  "2024-12": {
+   "modele": 1553,
+   "regle_simple": 4928,
+   "rte_brut": 1566
+  },
+  "2025-01": {
+   "modele": 2204,
+   "regle_simple": 6748,
+   "rte_brut": 1362
+  },
+  "2025-02": {
+   "modele": 1594,
+   "regle_simple": 4972,
+   "rte_brut": 1219
+  },
+  "2025-03": {
+   "modele": 1960,
+   "regle_simple": 6577,
+   "rte_brut": 1160
+  },
+  "2025-04": {
+   "modele": 1312,
+   "regle_simple": 2699,
+   "rte_brut": 1609
+  },
+  "2025-05": {
+   "modele": 966,
+   "regle_simple": 2182,
+   "rte_brut": 1758
+  },
+  "2025-06": {
+   "modele": 805,
+   "regle_simple": 1634,
+   "rte_brut": 1096
+  },
+  "2025-07": {
+   "modele": 1007,
+   "regle_simple": 2122,
+   "rte_brut": 1107
+  },
+  "2025-08": {
+   "modele": 938,
+   "regle_simple": 1616,
+   "rte_brut": 1126
+  },
+  "2025-09": {
+   "modele": 703,
+   "regle_simple": 1059,
+   "rte_brut": 1175
+  },
+  "2025-10": {
+   "modele": 750,
+   "regle_simple": 1360,
+   "rte_brut": 1228
+  }
+ }
+}
