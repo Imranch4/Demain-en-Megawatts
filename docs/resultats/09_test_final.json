@@ -1,0 +1,521 @@
+{
+ "mode": "final",
+ "debut": "2025-11-01",
+ "fin": "2026-10-31",
+ "heures": 8754,
+ "resultats": {
+  "modèle": {
+   "erreur_mw": 1098.3586866023775,
+   "erreur_pct": 2.127482184216133,
+   "ecart_signe_mw": -33.90175430069285
+  },
+  "règle simple": {
+   "erreur_mw": 3488.9706419922322,
+   "erreur_pct": 6.500762549443334,
+   "ecart_signe_mw": -5.719899474525931
+  },
+  "RTE brut": {
+   "erreur_mw": 1398.4601325108522,
+   "erreur_pct": 2.752329779430979,
+   "ecart_signe_mw": -1136.6705506054375
+  },
+  "RTE corrigé": {
+   "erreur_mw": 900.6245732576361,
+   "erreur_pct": 1.7768084868696594,
+   "ecart_signe_mw": -93.02517541483182
+  }
+ },
+ "reduction_vs_regle_simple": {
+  "baisse_pct": 68.51911926736061,
+  "semaines": 53,
+  "intervalle_95": [
+   63.18801332460104,
+   72.66482491871778
+  ],
+  "part_des_tirages_ou_le_modele_gagne": 1.0
+ },
+ "reduction_vs_rte_corrige": {
+  "baisse_pct": -21.955220767463636,
+  "semaines": 53,
+  "intervalle_95": [
+   -36.10598550359611,
+   -9.702651601357365
+  ],
+  "part_des_tirages_ou_le_modele_gagne": 0.0
+ },
+ "part_dans_fourchette": 0.8363034041580991,
+ "demi_largeur_mw": {
+  "douce": 1457,
+  "froide": 2766
+ },
+ "par_mois": {
+  "2025-11": {
+   "modèle": 1516,
+   "règle simple": 5673,
+   "RTE brut": 1444,
+   "RTE corrigé": 1066,
+   "heures": 719,
+   "part_dans_fourchette": 0.847
+  },
+  "2025-12": {
+   "modèle": 1424,
+   "règle simple": 4800,
+   "RTE brut": 1354,
+   "RTE corrigé": 1026,
+   "heures": 744,
+   "part_dans_fourchette": 0.871
+  },
+  "2026-01": {
+   "modèle": 1610,
+   "règle simple": 6783,
+   "RTE brut": 1286,
+   "RTE corrigé": 1052,
+   "heures": 742,
+   "part_dans_fourchette": 0.837
+  },
+  "2026-02": {
+   "modèle": 1453,
+   "règle simple": 4947,
+   "RTE brut": 1455,
+   "RTE corrigé": 877,
+   "heures": 672,
+   "part_dans_fourchette": 0.818
+  },
+  "2026-03": {
+   "modèle": 1083,
+   "règle simple": 3595,
+   "RTE brut": 1577,
+   "RTE corrigé": 965,
+   "heures": 743,
+   "part_dans_fourchette": 0.954
+  },
+  "2026-04": {
+   "modèle": 1162,
+   "règle simple": 4424,
+   "RTE brut": 1632,
+   "RTE corrigé": 858,
+   "heures": 719,
+   "part_dans_fourchette": 0.713
+  },
+  "2026-05": {
+   "modèle": 1015,
+   "règle simple": 2267,
+   "RTE brut": 1750,
+   "RTE corrigé": 925,
+   "heures": 744,
+   "part_dans_fourchette": 0.749
+  },
+  "2026-06": {
+   "modèle": 671,
+   "règle simple": 2569,
+   "RTE brut": 1695,
+   "RTE corrigé": 1022,
+   "heures": 720,
+   "part_dans_fourchette": 0.912
+  },
+  "2026-07": {
+   "modèle": 875,
+   "règle simple": 2419,
+   "RTE brut": 1429,
+   "RTE corrigé": 746,
+   "heures": 744,
+   "part_dans_fourchette": 0.804
+  },
+  "2026-08": {
+   "modèle": 984,
+   "règle simple": 1515,
+   "RTE brut": 1277,
+   "RTE corrigé": 721,
+   "heures": 744,
+   "part_dans_fourchette": 0.778
+  },
+  "2026-09": {
+   "modèle": 558,
+   "règle simple": 911,
+   "RTE brut": 1000,
+   "RTE corrigé": 711,
+   "heures": 720,
+   "part_dans_fourchette": 0.944
+  },
+  "2026-10": {
+   "modèle": 850,
+   "règle simple": 2104,
+   "RTE brut": 892,
+   "RTE corrigé": 838,
+   "heures": 743,
+   "part_dans_fourchette": 0.808
+  }
+ },
+ "par_type_de_jour": {
+  "férié": {
+   "modèle": 1683,
+   "règle simple": 4772,
+   "RTE brut": 1974,
+   "RTE corrigé": 1431,
+   "heures": 263,
+   "part_dans_fourchette": 0.65
+  },
+  "jour ouvré": {
+   "modèle": 1042,
+   "règle simple": 3357,
+   "RTE brut": 1337,
+   "RTE corrigé": 875,
+   "heures": 5903,
+   "part_dans_fourchette": 0.848
+  },
+  "pont": {
+   "modèle": 908,
+   "règle simple": 4185,
+   "RTE brut": 1376,
+   "RTE corrigé": 1170,
+   "heures": 120,
+   "part_dans_fourchette": 0.917
+  },
+  "week-end": {
+   "modèle": 1181,
+   "règle simple": 3635,
+   "RTE brut": 1486,
+   "RTE corrigé": 892,
+   "heures": 2468,
+   "part_dans_fourchette": 0.825
+  }
+ },
+ "par_temperature": {
+  "15 à 20 °C": {
+   "modèle": 826,
+   "règle simple": 1953,
+   "RTE brut": 1307,
+   "RTE corrigé": 862,
+   "heures": 1516,
+   "part_dans_fourchette": 0.861
+  },
+  "2 à 8 °C": {
+   "modèle": 1348,
+   "règle simple": 4925,
+   "RTE brut": 1319,
+   "RTE corrigé": 930,
+   "heures": 1634,
+   "part_dans_fourchette": 0.87
+  },
+  "8 à 15 °C": {
+   "modèle": 1150,
+   "règle simple": 3779,
+   "RTE brut": 1302,
+   "RTE corrigé": 882,
+   "heures": 2935,
+   "part_dans_fourchette": 0.839
+  },
+  "moins de 2 °C": {
+   "modèle": 2331,
+   "règle simple": 10363,
+   "RTE brut": 1495,
+   "RTE corrigé": 1103,
+   "heures": 322,
+   "part_dans_fourchette": 0.655
+  },
+  "plus de 20 °C": {
+   "modèle": 867,
+   "règle simple": 2176,
+   "RTE brut": 1621,
+   "RTE corrigé": 900,
+   "heures": 2347,
+   "part_dans_fourchette": 0.818
+  }
+ },
+ "par_heure": {
+  "0": {
+   "modèle": 844,
+   "règle simple": 3158,
+   "RTE brut": 1454,
+   "RTE corrigé": 575,
+   "heures": 363,
+   "part_dans_fourchette": 0.917
+  },
+  "1": {
+   "modèle": 840,
+   "règle simple": 3159,
+   "RTE brut": 1005,
+   "RTE corrigé": 650,
+   "heures": 365,
+   "part_dans_fourchette": 0.915
+  },
+  "2": {
+   "modèle": 819,
+   "règle simple": 3152,
+   "RTE brut": 1075,
+   "RTE corrigé": 605,
+   "heures": 361,
+   "part_dans_fourchette": 0.925
+  },
+  "3": {
+   "modèle": 854,
+   "règle simple": 3218,
+   "RTE brut": 1015,
+   "RTE corrigé": 601,
+   "heures": 365,
+   "part_dans_fourchette": 0.918
+  },
+  "4": {
+   "modèle": 881,
+   "règle simple": 3204,
+   "RTE brut": 837,
+   "RTE corrigé": 586,
+   "heures": 365,
+   "part_dans_fourchette": 0.904
+  },
+  "5": {
+   "modèle": 931,
+   "règle simple": 3248,
+   "RTE brut": 665,
+   "RTE corrigé": 650,
+   "heures": 365,
+   "part_dans_fourchette": 0.901
+  },
+  "6": {
+   "modèle": 1005,
+   "règle simple": 3357,
+   "RTE brut": 762,
+   "RTE corrigé": 755,
+   "heures": 365,
+   "part_dans_fourchette": 0.863
+  },
+  "7": {
+   "modèle": 1115,
+   "règle simple": 3562,
+   "RTE brut": 803,
+   "RTE corrigé": 803,
+   "heures": 365,
+   "part_dans_fourchette": 0.838
+  },
+  "8": {
+   "modèle": 1213,
+   "règle simple": 3677,
+   "RTE brut": 836,
+   "RTE corrigé": 792,
+   "heures": 365,
+   "part_dans_fourchette": 0.811
+  },
+  "9": {
+   "modèle": 1223,
+   "règle simple": 3666,
+   "RTE brut": 1235,
+   "RTE corrigé": 877,
+   "heures": 365,
+   "part_dans_fourchette": 0.8
+  },
+  "10": {
+   "modèle": 1200,
+   "règle simple": 3614,
+   "RTE brut": 1687,
+   "RTE corrigé": 974,
+   "heures": 365,
+   "part_dans_fourchette": 0.792
+  },
+  "11": {
+   "modèle": 1197,
+   "règle simple": 3597,
+   "RTE brut": 1963,
+   "RTE corrigé": 1058,
+   "heures": 365,
+   "part_dans_fourchette": 0.816
+  },
+  "12": {
+   "modèle": 1149,
+   "règle simple": 3567,
+   "RTE brut": 2156,
+   "RTE corrigé": 1130,
+   "heures": 365,
+   "part_dans_fourchette": 0.822
+  },
+  "13": {
+   "modèle": 1085,
+   "règle simple": 3569,
+   "RTE brut": 2493,
+   "RTE corrigé": 1191,
+   "heures": 365,
+   "part_dans_fourchette": 0.83
+  },
+  "14": {
+   "modèle": 1140,
+   "règle simple": 3615,
+   "RTE brut": 2380,
+   "RTE corrigé": 1209,
+   "heures": 365,
+   "part_dans_fourchette": 0.816
+  },
+  "15": {
+   "modèle": 1194,
+   "règle simple": 3634,
+   "RTE brut": 2475,
+   "RTE corrigé": 1253,
+   "heures": 365,
+   "part_dans_fourchette": 0.811
+  },
+  "16": {
+   "modèle": 1260,
+   "règle simple": 3694,
+   "RTE brut": 2167,
+   "RTE corrigé": 1236,
+   "heures": 365,
+   "part_dans_fourchette": 0.786
+  },
+  "17": {
+   "modèle": 1292,
+   "règle simple": 3724,
+   "RTE brut": 1706,
+   "RTE corrigé": 1302,
+   "heures": 365,
+   "part_dans_fourchette": 0.786
+  },
+  "18": {
+   "modèle": 1264,
+   "règle simple": 3767,
+   "RTE brut": 1165,
+   "RTE corrigé": 1101,
+   "heures": 365,
+   "part_dans_fourchette": 0.773
+  },
+  "19": {
+   "modèle": 1285,
+   "règle simple": 3747,
+   "RTE brut": 1024,
+   "RTE corrigé": 938,
+   "heures": 365,
+   "part_dans_fourchette": 0.753
+  },
+  "20": {
+   "modèle": 1190,
+   "règle simple": 3615,
+   "RTE brut": 1493,
+   "RTE corrigé": 911,
+   "heures": 365,
+   "part_dans_fourchette": 0.811
+  },
+  "21": {
+   "modèle": 1152,
+   "règle simple": 3510,
+   "RTE brut": 1329,
+   "RTE corrigé": 847,
+   "heures": 365,
+   "part_dans_fourchette": 0.816
+  },
+  "22": {
+   "modèle": 1115,
+   "règle simple": 3389,
+   "RTE brut": 1057,
+   "RTE corrigé": 816,
+   "heures": 365,
+   "part_dans_fourchette": 0.83
+  },
+  "23": {
+   "modèle": 1108,
+   "règle simple": 3287,
+   "RTE brut": 779,
+   "RTE corrigé": 752,
+   "heures": 365,
+   "part_dans_fourchette": 0.836
+  }
+ },
+ "pires_jours": [
+  {
+   "date": "2026-01-05",
+   "modele": 5176.1,
+   "rte_corrige": 1421.8,
+   "ecart_signe": -5176.1,
+   "temperature": -1.8,
+   "temperature_j7": 1.1,
+   "type": "jour ouvré",
+   "vacances": 0.0
+  },
+  {
+   "date": "2026-02-22",
+   "modele": 4433.8,
+   "rte_corrige": 537.8,
+   "ecart_signe": 4433.8,
+   "temperature": 10.4,
+   "temperature_j7": 4.7,
+   "type": "week-end",
+   "vacances": 3.0
+  },
+  {
+   "date": "2026-02-26",
+   "modele": 4388.9,
+   "rte_corrige": 529.2,
+   "ecart_signe": 4388.9,
+   "temperature": 11.8,
+   "temperature_j7": 8.2,
+   "type": "jour ouvré",
+   "vacances": 2.0
+  },
+  {
+   "date": "2025-11-08",
+   "modele": 4358.2,
+   "rte_corrige": 601.5,
+   "ecart_signe": 4248.3,
+   "temperature": 10.9,
+   "temperature_j7": 14.9,
+   "type": "week-end",
+   "vacances": 0.0
+  },
+  {
+   "date": "2025-11-01",
+   "modele": 4312.4,
+   "rte_corrige": 2919.1,
+   "ecart_signe": -4309.1,
+   "temperature": 14.9,
+   "temperature_j7": 11.1,
+   "type": "férié",
+   "vacances": 3.0
+  },
+  {
+   "date": "2026-01-07",
+   "modele": 4258.2,
+   "rte_corrige": 912.4,
+   "ecart_signe": -4258.2,
+   "temperature": -0.6,
+   "temperature_j7": 0.4,
+   "type": "jour ouvré",
+   "vacances": 0.0
+  },
+  {
+   "date": "2026-01-06",
+   "modele": 4026.2,
+   "rte_corrige": 1232.8,
+   "ecart_signe": -4026.2,
+   "temperature": -1.7,
+   "temperature_j7": 1.4,
+   "type": "jour ouvré",
+   "vacances": 0.0
+  },
+  {
+   "date": "2026-01-17",
+   "modele": 3594.1,
+   "rte_corrige": 1137.6,
+   "ecart_signe": 3594.1,
+   "temperature": 7.5,
+   "temperature_j7": 3.8,
+   "type": "week-end",
+   "vacances": 0.0
+  },
+  {
+   "date": "2025-12-25",
+   "modele": 3212.0,
+   "rte_corrige": 1622.3,
+   "ecart_signe": 3212.0,
+   "temperature": 0.8,
+   "temperature_j7": 9.9,
+   "type": "férié",
+   "vacances": 3.0
+  },
+  {
+   "date": "2026-10-31",
+   "modele": 3166.3,
+   "rte_corrige": 434.8,
+   "ecart_signe": 3166.3,
+   "temperature": 8.8,
+   "temperature_j7": 11.1,
+   "type": "week-end",
+   "vacances": 3.0
+  }
+ ]
+}

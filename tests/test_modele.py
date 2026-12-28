@@ -67,3 +67,12 @@ def test_essais_sans_colonne_interdite():
 def test_le_modele_fige_n_a_pas_change():
     fige = json.loads((Path(modele.__file__).parent / "modele_fige.json").read_text(encoding="utf-8"))
     assert modele.empreinte(fige["essai"]) == fige["empreinte"], "R14 : le modèle figé ne doit plus être modifié"
+
+
+def test_tirage_des_semaines():
+    dates = pd.Series(pd.date_range("2025-01-06", periods=70, freq="D"))
+    un = pd.Series(100.0, index=dates.index)
+    r = modele.tirer_des_semaines(un, un / 2, dates)
+    assert (r["baisse_pct"], r["semaines"], r["part_des_tirages_ou_le_modele_gagne"]) == (50, 10, 1)
+    bruit = pd.Series(np.random.default_rng(1).normal(100, 30, 70))
+    assert 0.02 < modele.tirer_des_semaines(un, bruit, dates)["part_des_tirages_ou_le_modele_gagne"] < 0.98

@@ -6,6 +6,8 @@
 
 Le projet prévoit la consommation du lendemain, puis compare cette prévision à une règle simple (même heure, une semaine avant) et à la prévision publiée la veille par RTE, le gestionnaire du réseau électrique.
 
+**Résultat du test final** (novembre 2025 à octobre 2026) : 1 098 MW d'erreur moyenne, soit 2,13 %. C'est 68,5 % de moins que la règle simple. Corrigée de son écart habituel, la prévision de RTE reste meilleure (901 MW).
+
 ## Avancement
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
@@ -17,7 +19,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 - [x] 6. Données ([détails](docs/06_donnees.md))
 - [x] 7. Automatisation ([détails](docs/07_automatisation.md))
 - [x] 8. Modèle ([détails](docs/08_modele.md))
-- [ ] 9. Évaluation
+- [x] 9. Évaluation ([détails](docs/09_evaluation.md))
 - [ ] 10. Tableau de bord Power BI
 - [ ] 11. Documentation
 
