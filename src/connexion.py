@@ -37,7 +37,13 @@ def sql(w: WorkspaceClient, requete: str) -> list[list]:
         r = w.statement_execution.get_statement(r.statement_id)
     if r.status.state != StatementState.SUCCEEDED:
         raise RuntimeError(f"{r.status.state} : {r.status.error.message if r.status.error else ''}")
-    return r.result.data_array or [] if r.result else []
+    lignes, morceau = [], r.result
+    while morceau:  # un long résultat arrive en plusieurs morceaux
+        lignes += morceau.data_array or []
+        if morceau.next_chunk_index is None:
+            break
+        morceau = w.statement_execution.get_statement_result_chunk_n(r.statement_id, morceau.next_chunk_index)
+    return lignes
 
 
 if __name__ == "__main__":

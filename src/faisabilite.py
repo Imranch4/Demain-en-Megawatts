@@ -64,8 +64,8 @@ def erreur(reel: pd.Series, prevu: pd.Series) -> dict:
 
 
 def lire_meteo() -> pd.DataFrame:
-    brut = json.loads((BRUT / "meteo_prevue.json").read_text(encoding="utf-8"))
-    return pd.concat([pd.DataFrame(b).assign(ville=v) for v, blocs in brut.items() for b in blocs])
+    lignes = [l for f in sorted((BRUT / "meteo").glob("*.jsonl")) for l in f.read_text(encoding="utf-8").splitlines()]
+    return pd.concat([pd.DataFrame(x["hourly"]).assign(ville=x["ville"]) for x in map(json.loads, lignes)])
 
 
 def main() -> None:

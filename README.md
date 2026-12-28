@@ -14,7 +14,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 - [x] 3. Cahier des charges ([détails](docs/03_cahier_des_charges.md))
 - [x] 4. Architecture ([détails](docs/04_architecture.md))
 - [x] 5. Organisation ([détails](docs/05_organisation.md))
-- [ ] 6. Données
+- [x] 6. Données ([détails](docs/06_donnees.md))
 - [ ] 7. Automatisation
 - [ ] 8. Modèle
 - [ ] 9. Évaluation
@@ -28,6 +28,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env
 .venv\Scripts\python src\telecharger_donnees.py
+.venv\Scripts\python src\executer.py
 .venv\Scripts\python outils\verifier_poste.py
 .venv\Scripts\python -m pytest -q
 ```

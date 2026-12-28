@@ -1,0 +1,48 @@
+{
+  "silver.consommation_heure": {
+    "lignes_en_trop_ou_en_moins": 0,
+    "consommation": {
+      "valeurs_comparees": 26962,
+      "differences": 0
+    },
+    "prevision_j1": {
+      "valeurs_comparees": 26993,
+      "differences": 0
+    }
+  },
+  "gold.variables_modele": {
+    "lignes_en_trop_ou_en_moins": 0,
+    "conso_j2": {
+      "valeurs_comparees": 25745,
+      "differences": 0
+    },
+    "conso_j7": {
+      "valeurs_comparees": 25745,
+      "differences": 0
+    },
+    "conso_j14": {
+      "valeurs_comparees": 25745,
+      "differences": 0
+    },
+    "conso_matin_j1": {
+      "valeurs_comparees": 25752,
+      "differences": 0
+    },
+    "temperature": {
+      "valeurs_comparees": 25752,
+      "differences": 0
+    },
+    "temperature_j7": {
+      "valeurs_comparees": 25616,
+      "differences": 0
+    },
+    "temperature_72h": {
+      "valeurs_comparees": 25752,
+      "differences": 0
+    },
+    "consommation_mw": {
+      "valeurs_comparees": 25715,
+      "differences": 0
+    }
+  }
+}
