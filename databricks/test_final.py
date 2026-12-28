@@ -22,6 +22,10 @@ spark.conf.set("spark.sql.session.timeZone", "UTC")
 dbutils.widgets.text("mode", "repetition")
 final = dbutils.widgets.get("mode") == "final"
 mois = MOIS_TEST if final else MOIS_REGLAGE
+suffixe = "" if final else "_repetition"
+if not final:
+    for table in ("test_final_donnees", "prevision_test"):
+        spark.sql(f"DROP TABLE IF EXISTS {G}.{table}_repetition")
 if final and spark.catalog.tableExists(f"{G}.prevision_test"):
     raise ValueError("Le test final a déjà été lancé : il ne se relance pas (R14)")
 fige = json.loads(Path("modele_fige.json").read_text(encoding="utf-8"))
@@ -31,9 +35,10 @@ assert empreinte(fige["essai"]) == fige["empreinte"], "Le modèle ne correspond 
 fin = f"DATE'{FIN_TEST}'" if final else f"DATE'{DEBUT_TEST}' - INTERVAL 1 DAY"
 donnees = spark.sql(f"""SELECT v.*, r.consommation_mw, r.nature, r.regle_simple_mw, r.prevision_rte_mw FROM {G}.variables_modele v
                         JOIN {G}.reference r USING (heure_utc) WHERE v.date_cible <= {fin}""")
-if final:  # les données du test sont gardées telles quelles : RTE peut encore corriger 2026
-    donnees.write.mode("errorifexists").saveAsTable(f"{G}.test_final_donnees")
-    donnees = spark.table(f"{G}.test_final_donnees")
+# Les données du test sont gardées telles quelles : RTE peut encore corriger 2026.
+# Sans « mode », l'écriture échoue si la table existe déjà.
+donnees.write.saveAsTable(f"{G}.test_final_donnees{suffixe}")
+donnees = spark.table(f"{G}.test_final_donnees{suffixe}")
 t = preparer(donnees.toPandas())
 notees = t[(t["date_cible"] >= mois[0]) & t[["consommation_mw", "regle_simple_mw", "prevision_rte_mw"]].notna().all(axis=1)]
 reel, dates = notees["consommation_mw"], notees["date_cible"]
@@ -77,7 +82,6 @@ mlflow.set_experiment(f"/Users/{spark.sql('SELECT current_user()').first()[0]}/d
 with mlflow.start_run(run_name=f"test {r['mode']}"):
     mlflow.log_metrics(r["resultats"]["modèle"] | {"part_dedans": r["part_dans_fourchette"]})
     mlflow.log_dict(r, "resultat.json")
-if final:
-    garde = notees[["heure_utc", "date_cible", "heure"]].assign(prevision_mw=p, bas_mw=p - demi, haut_mw=p + demi, rte_corrige_mw=methodes["RTE corrigé"], periode="test")
-    spark.createDataFrame(garde).write.mode("errorifexists").saveAsTable(f"{G}.prevision_test")
+garde = notees[["heure_utc", "date_cible", "heure"]].assign(prevision_mw=p, bas_mw=p - demi, haut_mw=p + demi, rte_corrige_mw=methodes["RTE corrigé"], periode="test")
+spark.createDataFrame(garde).write.saveAsTable(f"{G}.prevision_test{suffixe}")
 dbutils.notebook.exit(json.dumps(r, ensure_ascii=False))
