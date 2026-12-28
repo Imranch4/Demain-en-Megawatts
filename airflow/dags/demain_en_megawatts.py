@@ -1,4 +1,4 @@
-"""Chaîne quotidienne : télécharger, déposer, transformer, contrôler.
+"""Chaîne quotidienne : télécharger, déposer, transformer, contrôler, prévoir.
 
 Chaque lancement reprend tout l'historique : il rattrape donc à lui seul tous les
 jours où le PC était éteint (règle R6). Au réveil, Airflow lance au plus deux
@@ -45,7 +45,7 @@ def chaine():
             raise RuntimeError(f"Le notebook {nom} a échoué, voir le détail au-dessus")
 
     etapes = [telecharger(), deposer()]
-    for nom in ("01_bronze", "02_silver", "03_gold", "04_qualite"):
+    for nom in ("01_bronze", "02_silver", "03_gold", "04_qualite", "05_prevision"):
         etapes.append(notebook.override(task_id=nom[3:])(nom))
     for avant, apres in zip(etapes, etapes[1:]):
         avant >> apres

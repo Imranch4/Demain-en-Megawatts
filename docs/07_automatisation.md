@@ -1,10 +1,10 @@
 # Étape 7 : automatisation avec Airflow
 
-Chaque jour à **12 h 15**, Airflow lance six tâches dans l'ordre. Une tâche ne part que si la précédente a réussi.
+Chaque jour à **12 h 15**, Airflow lance sept tâches dans l'ordre. Une tâche ne part que si la précédente a réussi.
 
 ```mermaid
 flowchart LR
-  A[telecharger] --> B[deposer] --> C[bronze] --> D[silver] --> E[gold] --> F[qualite]
+  A[telecharger] --> B[deposer] --> C[bronze] --> D[silver] --> E[gold] --> F[qualite] --> G[prevision]
 ```
 
 ## Démarrer
@@ -26,6 +26,8 @@ Il faut un jeton Databricks dans `.env` (`DATABRICKS_TOKEN`). Il expire : après
 | Si RTE est en retard | `telecharger` échoue exprès, puis réessaie toutes les 10 minutes, 4 fois |
 | Page sans mot de passe | Elle n'est ouverte que sur ce PC (`127.0.0.1`), pas sur le réseau |
 | Le code est partagé avec le PC | Airflow utilise les mêmes fichiers `src/` : rien n'est écrit deux fois |
+
+La tâche `prevision` a été ajoutée à l'étape 8. Les tests ci-dessous ont été faits avec les six premières.
 
 ## Ce qui a été testé (28 décembre 2026)
 
