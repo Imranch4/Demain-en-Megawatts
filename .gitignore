@@ -42,3 +42,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ---------- Verrou du script de création des tâches ----------
+outils/.creation_en_cours

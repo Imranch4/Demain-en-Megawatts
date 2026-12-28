@@ -13,7 +13,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 - [x] 2. Faisabilité ([détails](docs/02_faisabilite.md))
 - [x] 3. Cahier des charges ([détails](docs/03_cahier_des_charges.md))
 - [x] 4. Architecture ([détails](docs/04_architecture.md))
-- [ ] 5. Organisation
+- [x] 5. Organisation ([détails](docs/05_organisation.md))
 - [ ] 6. Données
 - [ ] 7. Automatisation
 - [ ] 8. Modèle
