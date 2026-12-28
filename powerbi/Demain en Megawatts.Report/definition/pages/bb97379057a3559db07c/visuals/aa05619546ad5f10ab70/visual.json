@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "aa05619546ad5f10ab70",
+  "position": {
+    "x": 24,
+    "y": 1008,
+    "z": 12000,
+    "height": 66,
+    "width": 1872,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Toutes les méthodes sont notées sur les mêmes heures. RTE corrigé n'est pas encore calculé pour le suivi réel.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources : RTE éCO2mix via ODRÉ (Licence Ouverte 2.0) ; Weather data by Open-Meteo.com (CC BY 4.0) ; data.gouv.fr. Projet personnel, sans lien officiel avec RTE.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

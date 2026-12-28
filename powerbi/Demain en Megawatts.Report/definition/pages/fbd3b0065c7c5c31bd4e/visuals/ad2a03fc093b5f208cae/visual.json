@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ad2a03fc093b5f208cae",
+  "position": {
+    "x": 1278,
+    "y": 592,
+    "z": 11000,
+    "height": 402,
+    "width": 618,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Ce qu'on voit au test final",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Le froid est la première faiblesse : sous 2 °C, l'erreur double.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Les jours fériés sont mal prévus.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Le modèle part de la semaine d'avant. Il est piégé quand elle était inhabituelle : vacances de Noël, jour férié, changement brusque de température.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Au-dessus de 15 °C, il fait à peu près aussi bien que RTE corrigé.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Les chiffres sont mesurés. Les causes sont des hypothèses.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

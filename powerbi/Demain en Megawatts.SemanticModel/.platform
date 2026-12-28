@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Demain en Megawatts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "85172887-8da2-5f89-86ab-6b680b4c89fa"
+  }
+}

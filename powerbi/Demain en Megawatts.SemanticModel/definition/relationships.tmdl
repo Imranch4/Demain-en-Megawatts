@@ -1,0 +1,23 @@
+relationship 5747fe66-14ff-5718-b79d-6e1ff8a3929b
+	fromColumn: Erreurs.periode
+	toColumn: 'Périodes'.periode
+
+relationship 87f4d43e-3cd3-529a-ae88-ef5d0881cf22
+	fromColumn: Erreurs.methode
+	toColumn: 'Méthodes'.methode
+
+relationship 73377fbb-0847-534d-9125-cf707e24a901
+	fromColumn: Erreurs.heure
+	toColumn: Heures.heure
+
+relationship cdc10da0-db32-5e97-af0f-f6af431ab57a
+	fromColumn: Erreurs.date
+	toColumn: Jours.date
+
+relationship da2accd7-9c69-56a6-8499-fa9fbf9a4e0f
+	fromColumn: 'Journées'.periode
+	toColumn: 'Périodes'.periode
+
+relationship ec089b72-3242-5bac-87e9-65357f06a90b
+	fromColumn: 'Journées'.date
+	toColumn: Jours.date

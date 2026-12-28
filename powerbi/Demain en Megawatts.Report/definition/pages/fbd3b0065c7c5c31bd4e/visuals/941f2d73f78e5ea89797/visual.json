@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "941f2d73f78e5ea89797",
+  "position": {
+    "x": 24,
+    "y": 90,
+    "z": 3000,
+    "height": 124,
+    "width": 458,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Erreurs"
+                    }
+                  },
+                  "Property": "Erreur du modèle"
+                }
+              },
+              "queryRef": "Erreurs.Erreur du modèle",
+              "nativeQueryRef": "Erreur du modèle",
+              "displayName": "Erreur du modèle (MW)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

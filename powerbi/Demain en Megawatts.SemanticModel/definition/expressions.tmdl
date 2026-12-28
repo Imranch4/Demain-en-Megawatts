@@ -1,0 +1,5 @@
+/// Dossier des fichiers Parquet. À changer ici si le rapport est ouvert sur un autre PC.
+expression Dossier = "C:\Users\Public\demain-en-megawatts" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e6b8f333-4f0b-5750-9710-28dddad7b185
+
+	annotation PBI_ResultType = Text

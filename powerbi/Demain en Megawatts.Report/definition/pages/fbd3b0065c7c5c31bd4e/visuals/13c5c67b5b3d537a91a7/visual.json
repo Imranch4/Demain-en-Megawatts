@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "13c5c67b5b3d537a91a7",
+  "position": {
+    "x": 967,
+    "y": 90,
+    "z": 5000,
+    "height": 124,
+    "width": 458,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Erreurs"
+                    }
+                  },
+                  "Property": "Écart signé du modèle"
+                }
+              },
+              "queryRef": "Erreurs.Écart signé du modèle",
+              "nativeQueryRef": "Écart signé du modèle",
+              "displayName": "Écart signé (MW)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

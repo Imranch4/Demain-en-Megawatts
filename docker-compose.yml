@@ -11,6 +11,7 @@ services:
     environment:
       TZ: Europe/Paris
       PYTHONUNBUFFERED: "1"
+      EXPORT_POWERBI: /opt/projet/export
       MEGAWATTS_PLANNING: ${MEGAWATTS_PLANNING:-15 12 * * *}
       AIRFLOW__CORE__DEFAULT_TIMEZONE: Europe/Paris
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
@@ -29,5 +30,7 @@ services:
       - ./src:/opt/projet/src:ro
       - ./databricks:/opt/projet/databricks:ro
       - ./data/raw:/opt/projet/data/raw
+      # Dossier lu par Power BI.
+      - C:/Users/Public/demain-en-megawatts:/opt/projet/export
 volumes:
   airflow_meta:

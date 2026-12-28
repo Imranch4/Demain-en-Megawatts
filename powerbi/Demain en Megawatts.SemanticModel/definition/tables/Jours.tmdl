@@ -1,0 +1,56 @@
+table Jours
+	lineageTag: b3cf4e8d-7917-5944-bb3e-46f53b9b0502
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 42f08727-ad28-550a-bdb8-f10bc32c16c5
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column mois
+		dataType: string
+		lineageTag: 3235467d-b735-50d9-8642-7371fd25b686
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column type_jour
+		dataType: string
+		lineageTag: 5f849820-ffbb-5729-9cf9-1d1e808b8b12
+		summarizeBy: none
+		sourceColumn: type_jour
+
+		annotation SummarizationSetBy = User
+
+	column type_jour_j7
+		dataType: string
+		lineageTag: 9745d557-5f80-5b2f-85e2-c84d2de72adf
+		summarizeBy: none
+		sourceColumn: type_jour_j7
+
+		annotation SummarizationSetBy = User
+
+	column vacances
+		dataType: string
+		lineageTag: ae20170b-74ea-55fd-99fa-83ab6b23238b
+		summarizeBy: none
+		sourceColumn: vacances
+
+		annotation SummarizationSetBy = User
+
+	partition jours = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\jours.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

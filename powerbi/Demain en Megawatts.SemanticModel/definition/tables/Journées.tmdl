@@ -1,0 +1,98 @@
+table 'Journées'
+	lineageTag: cd803c1e-fee6-59d5-aa73-39cc3892fd65
+
+	/// Erreur moyenne du jour où le modèle s'est le plus trompé, en MW.
+	measure 'Pire journée' = MAX ( 'Journées'[erreur] )
+		formatString: # ##0
+		lineageTag: 91680561-95c4-5d16-a1d4-fcf7236820a0
+
+	column periode
+		dataType: string
+		lineageTag: f6576f75-df8c-5f39-b277-76616833f41e
+		summarizeBy: none
+		sourceColumn: periode
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5710b9cd-d02e-5982-a7ca-929fb59fa4f4
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column erreur
+		dataType: double
+		formatString: # ##0
+		lineageTag: 74e6d65f-61c4-5754-b573-e8878c71371c
+		summarizeBy: none
+		sourceColumn: erreur
+
+		annotation SummarizationSetBy = User
+
+	column ecart
+		dataType: double
+		formatString: # ##0
+		lineageTag: 8167de5d-0c07-5689-ad29-72fb035fb43b
+		summarizeBy: none
+		sourceColumn: ecart
+
+		annotation SummarizationSetBy = User
+
+	column rte
+		dataType: double
+		formatString: # ##0
+		lineageTag: 4cb2ff31-88d2-5202-b6c6-ad429be8915d
+		summarizeBy: none
+		sourceColumn: rte
+
+		annotation SummarizationSetBy = User
+
+	column temperature
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 05b7d9f5-7b47-5434-876d-c4f7de0aab1e
+		summarizeBy: none
+		sourceColumn: temperature
+
+		annotation SummarizationSetBy = User
+
+	column temperature_j7
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 701865a2-b939-5a0a-a085-f6e16403c526
+		summarizeBy: none
+		sourceColumn: temperature_j7
+
+		annotation SummarizationSetBy = User
+
+	column rang
+		dataType: int64
+		formatString: 0
+		lineageTag: 9853db70-b137-5944-bb27-85fb87652b4f
+		summarizeBy: none
+		sourceColumn: rang
+
+		annotation SummarizationSetBy = User
+
+	column sens
+		dataType: string
+		lineageTag: 75d18352-e9f9-5de2-b391-eb1f663abd6d
+		summarizeBy: none
+		sourceColumn: sens
+
+		annotation SummarizationSetBy = User
+
+	partition journees = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\journees.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

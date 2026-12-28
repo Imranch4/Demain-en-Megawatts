@@ -1,0 +1,163 @@
+table Demain
+	lineageTag: debb0fca-d68a-5bc5-b10f-742c116e85fd
+
+	/// Consommation prévue par notre modèle, en MW.
+	measure 'Prévision' = AVERAGE ( Demain[prevision] )
+		formatString: # ##0
+		lineageTag: d8c427da-9ed9-5662-9d38-b7512acaf5f3
+
+	/// Fourchette à 80 %.
+	measure 'Bas de la fourchette' = AVERAGE ( Demain[bas] )
+		formatString: # ##0
+		lineageTag: 031643b5-2cd7-562b-b010-a4711928d565
+
+	/// Fourchette à 80 %.
+	measure 'Haut de la fourchette' = AVERAGE ( Demain[haut] )
+		formatString: # ##0
+		lineageTag: 0723a92e-21ae-5c3f-b397-3eda9f489475
+
+	/// Publiée la veille, telle quelle.
+	measure 'Prévision de RTE' = AVERAGE ( Demain[rte] )
+		formatString: # ##0
+		lineageTag: 95c05d00-21f5-5f56-8bbc-0cc1361ed429
+
+	/// Consommation réelle à la même heure, 7 jours avant.
+	measure 'Semaine d''avant' = AVERAGE ( Demain[semaine_avant] )
+		formatString: # ##0
+		lineageTag: da3c9670-d8dc-5741-b34f-8ab0d9ed550c
+
+	/// Date de la dernière prévision enregistrée.
+	measure 'Jour prévu' = FORMAT ( MAX ( Demain[date] ), "dd/MM/yyyy" )
+		lineageTag: b7369a76-a72b-5383-a7fc-92c2026e3497
+
+	/// Heure la plus chargée, en MW.
+	measure 'Pic prévu' = MAX ( Demain[prevision] )
+		formatString: # ##0
+		lineageTag: e65e98ce-b92a-5492-8904-9ec9681bc97c
+
+	/// Heure de Paris.
+	measure 'Heure du pic' = MAXX ( TOPN ( 1, Demain, Demain[prevision], DESC ), Demain[heure] )
+		lineageTag: 6e30e4d1-7c03-56ec-b6c5-ecc6857ee93c
+
+	/// Heure la moins chargée, en MW.
+	measure 'Creux prévu' = MIN ( Demain[prevision] )
+		formatString: # ##0
+		lineageTag: 342d3774-ed8b-5a9f-bfe2-780eab8cca22
+
+	/// Demi-largeur de la fourchette à 80 %, en MW.
+	measure 'Marge à prévoir' = AVERAGEX ( Demain, Demain[haut] - Demain[prevision] )
+		formatString: ± # ##0
+		lineageTag: d7dc12d2-1763-5f16-a401-8a84241f79f7
+
+	/// En retard : calculée après 13 h la veille, avec les seules informations permises à 12 h (R6).
+	measure 'Calculée le' = MAX ( Demain[calcule_le] ) & " (" & LOWER ( MAX ( Demain[en_retard] ) ) & ")"
+		lineageTag: 998f2c87-5145-5b76-b3ed-8a4c1da1f568
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 71751a00-b037-5fb7-9c99-d38d65ad39db
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 1be76798-c97f-55e3-a8e9-e5c88c46c987
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column heure
+		dataType: string
+		lineageTag: db7622a8-9af2-505e-a890-b50e63182b78
+		summarizeBy: none
+		sourceColumn: heure
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column prevision
+		dataType: double
+		formatString: # ##0
+		lineageTag: 283c0c26-b7ae-5ecf-bc93-883334633f32
+		summarizeBy: none
+		sourceColumn: prevision
+
+		annotation SummarizationSetBy = User
+
+	column bas
+		dataType: double
+		formatString: # ##0
+		lineageTag: 7f94dacb-27b8-5ac5-8bfc-c407053c1c50
+		summarizeBy: none
+		sourceColumn: bas
+
+		annotation SummarizationSetBy = User
+
+	column haut
+		dataType: double
+		formatString: # ##0
+		lineageTag: 829d4af6-1e38-57a9-b42b-6e7fe0bfe34e
+		summarizeBy: none
+		sourceColumn: haut
+
+		annotation SummarizationSetBy = User
+
+	column rte
+		dataType: double
+		formatString: # ##0
+		lineageTag: f84f2d2d-f868-56e1-a0b2-4caeea2358ce
+		summarizeBy: none
+		sourceColumn: rte
+
+		annotation SummarizationSetBy = User
+
+	column semaine_avant
+		dataType: double
+		formatString: # ##0
+		lineageTag: 211de30b-e249-50f6-9483-98296edd1029
+		summarizeBy: none
+		sourceColumn: semaine_avant
+
+		annotation SummarizationSetBy = User
+
+	column temperature
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 96120edc-cf96-503e-baf8-401d9252f47c
+		summarizeBy: none
+		sourceColumn: temperature
+
+		annotation SummarizationSetBy = User
+
+	column en_retard
+		dataType: string
+		lineageTag: e86582b0-5ca7-5bfa-8c4a-eafc000290d5
+		summarizeBy: none
+		sourceColumn: en_retard
+
+		annotation SummarizationSetBy = User
+
+	column calcule_le
+		dataType: string
+		lineageTag: ea3451c2-b98f-57ff-8f33-a1b98ab0f45d
+		summarizeBy: none
+		sourceColumn: calcule_le
+
+		annotation SummarizationSetBy = User
+
+	partition demain = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\demain.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

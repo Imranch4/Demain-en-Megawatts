@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5f209763f92352739904",
+  "position": {
+    "x": 968,
+    "y": 662,
+    "z": 11000,
+    "height": 332,
+    "width": 928,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Comment lire cette page",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Test final : novembre 2025 à octobre 2026, une année jamais utilisée pour construire le modèle. C'est le résultat à retenir.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Réglage : l'année qui a servi à choisir le modèle. Ses chiffres sont un peu optimistes.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Suivi réel : les vraies prévisions de chaque jour, depuis le 29 décembre 2026, comparées au temps réel de RTE.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• RTE corrigé : sa prévision, moins son écart habituel avec la consommation finale. C'est la comparaison juste. RTE y reste meilleur que notre modèle.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#4A5564"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
