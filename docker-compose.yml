@@ -1,0 +1,33 @@
+# Airflow en version légère : un seul conteneur, base SQLite.
+# Suffisant pour une chaîne par jour sur un PC, pas pour une entreprise.
+services:
+  airflow:
+    build: ./airflow
+    container_name: megawatts_airflow
+    command: standalone
+    restart: unless-stopped
+    mem_limit: 2500m
+    env_file: .env
+    environment:
+      TZ: Europe/Paris
+      PYTHONUNBUFFERED: "1"
+      MEGAWATTS_PLANNING: ${MEGAWATTS_PLANNING:-15 12 * * *}
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Europe/Paris
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      AIRFLOW__API__WORKERS: "1"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/meta/airflow.db
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/meta/logs
+      # Pas de mot de passe : la page n'est ouverte que sur ce PC (127.0.0.1).
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - airflow_meta:/opt/airflow/meta
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./src:/opt/projet/src:ro
+      - ./databricks:/opt/projet/databricks:ro
+      - ./data/raw:/opt/projet/data/raw
+volumes:
+  airflow_meta:

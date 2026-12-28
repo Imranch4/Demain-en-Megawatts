@@ -1,6 +1,6 @@
-"""Connexion à Databricks depuis le PC, par le navigateur (aucune clé dans le code).
+"""Connexion à Databricks : avec le jeton de .env s'il existe, sinon par le navigateur.
 
-L'adresse de l'espace est lue dans .env. À la première connexion, une page
+L'adresse de l'espace est lue dans .env. Sans jeton, à la première connexion, une page
 s'ouvre dans le navigateur. Ensuite, la bibliothèque officielle garde l'accès
 dans le dossier de l'utilisateur, hors du projet.
 
@@ -21,9 +21,10 @@ def client() -> WorkspaceClient:
     adresse = os.environ.get("DATABRICKS_HOST")
     if not adresse:
         raise SystemExit("DATABRICKS_HOST est vide dans .env")
-    # Un jeton vide dans .env ne doit pas être pris pour un vrai jeton.
-    if not os.environ.get("DATABRICKS_TOKEN"):
-        os.environ.pop("DATABRICKS_TOKEN", None)
+    jeton = os.environ.pop("DATABRICKS_TOKEN", None)
+    if jeton:  # Airflow n'a pas de navigateur : il utilise le jeton de .env
+        os.environ["DATABRICKS_TOKEN"] = jeton
+        return WorkspaceClient(host=adresse, token=jeton, auth_type="pat")
     return WorkspaceClient(host=adresse, auth_type="external-browser")
 
 
