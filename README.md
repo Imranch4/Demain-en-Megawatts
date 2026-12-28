@@ -9,7 +9,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 ## Avancement
 
 - [x] 0. Préparation ([détails](docs/00_preparation.md))
-- [ ] 1. Besoin
+- [x] 1. Besoin ([détails](docs/01_besoin.md))
 - [ ] 2. Faisabilité
 - [ ] 3. Cahier des charges
 - [ ] 4. Architecture
