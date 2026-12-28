@@ -1,0 +1,31 @@
+table Heures
+	lineageTag: 6cc026fc-c0c6-5aa7-b053-1dbaec2aea07
+
+	column heure
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 75925d55-ca6b-584a-a83c-4948d18387d7
+		summarizeBy: none
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = User
+
+	column libelle
+		dataType: string
+		lineageTag: a0575895-6bcb-553d-9f4f-b09337166419
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: heure
+
+		annotation SummarizationSetBy = User
+
+	partition heures = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\heures.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

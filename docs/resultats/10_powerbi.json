@@ -1,0 +1,111 @@
+{
+ "identiques": 15,
+ "total": 15,
+ "chiffres": [
+  {
+   "page": "Demain",
+   "chiffre": "Pic prévu",
+   "sql": 61161.44725437367,
+   "power_bi": 61161.44725437367,
+   "identiques": true
+  },
+  {
+   "page": "Demain",
+   "chiffre": "Creux prévu",
+   "sql": 47618.71281823591,
+   "power_bi": 47618.71281823591,
+   "identiques": true
+  },
+  {
+   "page": "Demain",
+   "chiffre": "Marge à prévoir",
+   "sql": 2766.0,
+   "power_bi": 2766.0,
+   "identiques": true
+  },
+  {
+   "page": "Demain",
+   "chiffre": "Prévision à 19 h",
+   "sql": 60245.44493920426,
+   "power_bi": 60245.44493920426,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "Erreur du modèle",
+   "sql": 1098.3586866023777,
+   "power_bi": 1098.3586866023777,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "Erreur du modèle en %",
+   "sql": 0.021274821842161316,
+   "power_bi": 0.021274821842161326,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "Baisse face à la règle simple",
+   "sql": 0.6851911926736061,
+   "power_bi": 0.6851911926736061,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "Écart face à RTE corrigé",
+   "sql": 0.21955220767463657,
+   "power_bi": 0.21955220767463368,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "Part dans la fourchette, avril 2026",
+   "sql": 0.713490959666203,
+   "power_bi": 0.713490959666203,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "RTE brut, barre du graphique",
+   "sql": 1398.4601325108522,
+   "power_bi": 1398.4601325108522,
+   "identiques": true
+  },
+  {
+   "page": "Qualité",
+   "chiffre": "Erreur du modèle, période de réglage",
+   "sql": 1270.8656439518206,
+   "power_bi": 1270.8656439518204,
+   "identiques": true
+  },
+  {
+   "page": "Erreurs",
+   "chiffre": "Moins de 2 °C",
+   "sql": 2330.712917912197,
+   "power_bi": 2330.7129179121966,
+   "identiques": true
+  },
+  {
+   "page": "Erreurs",
+   "chiffre": "RTE corrigé, jours fériés",
+   "sql": 1431.1443358247186,
+   "power_bi": 1431.1443358247182,
+   "identiques": true
+  },
+  {
+   "page": "Erreurs",
+   "chiffre": "Erreur à 19 h",
+   "sql": 1284.8033094527175,
+   "power_bi": 1284.8033094527175,
+   "identiques": true
+  },
+  {
+   "page": "Erreurs",
+   "chiffre": "Pire journée",
+   "sql": 5176.11152574698,
+   "power_bi": 5176.11152574698,
+   "identiques": true
+  }
+ ]
+}

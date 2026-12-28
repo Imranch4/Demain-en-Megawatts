@@ -1,0 +1,157 @@
+table Erreurs
+	lineageTag: 1f942dbe-b68a-5afa-bb03-32d985b394fb
+
+	/// En MW : écart moyen entre prévu et réel, sans le signe (R16).
+	measure 'Erreur moyenne' = AVERAGE ( Erreurs[erreur] )
+		formatString: # ##0
+		lineageTag: 9b91a355-7eaa-5604-8bc0-a2a7f95c0b95
+
+	/// En MW, pour notre modèle.
+	measure 'Erreur du modèle' = CALCULATE ( [Erreur moyenne], REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "Notre modèle" )
+		formatString: # ##0
+		lineageTag: 2bb65fb7-72ec-5a11-9669-d73a40752d70
+
+	/// En MW : même heure, une semaine avant (R15).
+	measure 'Erreur de la règle simple' = CALCULATE ( [Erreur moyenne], REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "Règle simple" )
+		formatString: # ##0
+		lineageTag: 3937961a-dc10-5ae6-864b-f4dfd582a900
+
+	/// En MW : prévision de RTE telle que publiée la veille.
+	measure 'Erreur de RTE brut' = CALCULATE ( [Erreur moyenne], REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "RTE brut" )
+		formatString: # ##0
+		lineageTag: 0cc38181-5b75-5daa-b51a-b94f953df243
+
+	/// En MW : RTE moins son écart habituel (R19). Pas encore calculé pour le suivi réel.
+	measure 'Erreur de RTE corrigé' = CALCULATE ( [Erreur moyenne], REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "RTE corrigé" )
+		formatString: # ##0
+		lineageTag: 65f9498e-5c62-5d36-86f0-16893a3338f2
+
+	/// Erreur divisée par la consommation réelle.
+	measure 'Erreur du modèle en %' = CALCULATE ( AVERAGE ( Erreurs[erreur_pct] ), REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "Notre modèle" )
+		formatString: 0.00 %
+		lineageTag: 3e748125-803e-5c2f-a0e6-7bd03bbf284a
+
+	/// Cible : au moins 20 % (étape 1).
+	measure 'Baisse face à la règle simple' = 1 - DIVIDE ( [Erreur du modèle], [Erreur de la règle simple] )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: 3e06bbfe-37c1-513d-805b-53372a6a2d9e
+
+	/// Positif : notre modèle se trompe plus que RTE corrigé (R20).
+	measure 'Écart face à RTE corrigé' = DIVIDE ( [Erreur du modèle], [Erreur de RTE corrigé] ) - 1
+		formatString: +0.0 %;-0.0 %;0.0 %
+		lineageTag: db308624-fbd4-5eb3-b71d-314b0667ffbf
+
+	/// Heures où la vraie valeur est dans la fourchette à 80 %. Cible : 75 à 85 %.
+	measure 'Part dans la fourchette' = AVERAGE ( Erreurs[dans_fourchette] )
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: 1eb231ef-2d7b-5ba1-b183-4f0a4af26ee6
+
+	/// Positif : prévu trop haut. Négatif : prévu trop bas.
+	measure 'Écart signé du modèle' = CALCULATE ( AVERAGE ( Erreurs[ecart] ), REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "Notre modèle" )
+		formatString: +0;-0;0
+		lineageTag: 7214f1f9-43ff-5614-a5c9-1edf26e386c8
+
+	/// Heures où toutes les valeurs sont connues (R17).
+	measure 'Heures notées' = CALCULATE ( COUNTROWS ( Erreurs ), REMOVEFILTERS ( 'Méthodes' ), 'Méthodes'[methode] = "Notre modèle" )
+		formatString: # ##0
+		lineageTag: eb1edd3d-9157-5c3e-a557-cb141b602efa
+
+	column periode
+		dataType: string
+		lineageTag: a49a3c83-ebb8-560a-bdc5-ef023a82905b
+		summarizeBy: none
+		sourceColumn: periode
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2f700053-b382-5adc-8e92-2737fe72bf54
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column heure
+		dataType: int64
+		formatString: 0
+		lineageTag: 18398818-acea-507b-9f72-86ce523da5a7
+		summarizeBy: none
+		sourceColumn: heure
+
+		annotation SummarizationSetBy = User
+
+	column temperature_classe
+		dataType: string
+		lineageTag: 008a2927-a0e5-5290-be0b-7852e4db70d1
+		summarizeBy: none
+		sourceColumn: temperature_classe
+		sortByColumn: temperature_ordre
+
+		annotation SummarizationSetBy = User
+
+	column temperature_ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fa24751-f514-50f8-99d1-8f88d003254b
+		summarizeBy: none
+		sourceColumn: temperature_ordre
+
+		annotation SummarizationSetBy = User
+
+	column methode
+		dataType: string
+		lineageTag: 1be905fe-08bd-5c4f-9078-7600377b8ff4
+		summarizeBy: none
+		sourceColumn: methode
+
+		annotation SummarizationSetBy = User
+
+	column erreur
+		dataType: double
+		formatString: # ##0
+		lineageTag: 1a620bbd-41f3-5ddf-a296-a49f46282334
+		summarizeBy: none
+		sourceColumn: erreur
+
+		annotation SummarizationSetBy = User
+
+	column ecart
+		dataType: double
+		formatString: # ##0
+		lineageTag: dd8de04a-74e3-59e1-b475-1acecb5f75d4
+		summarizeBy: none
+		sourceColumn: ecart
+
+		annotation SummarizationSetBy = User
+
+	column erreur_pct
+		dataType: double
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: 6bf29f18-41c4-5d4a-b4b4-363df909a172
+		summarizeBy: none
+		sourceColumn: erreur_pct
+
+		annotation SummarizationSetBy = User
+
+	column dans_fourchette
+		dataType: double
+		formatString: 0.0 %;-0.0 %;0.0 %
+		lineageTag: 21196961-b456-5fc2-b7cc-c43e26117271
+		summarizeBy: none
+		sourceColumn: dans_fourchette
+
+		annotation SummarizationSetBy = User
+
+	partition erreurs = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\erreurs.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

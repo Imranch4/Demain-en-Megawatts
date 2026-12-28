@@ -1,4 +1,4 @@
-"""Chaîne quotidienne : télécharger, déposer, transformer, contrôler, prévoir.
+"""Chaîne quotidienne : télécharger, déposer, transformer, contrôler, prévoir, exporter.
 
 Chaque lancement reprend tout l'historique : il rattrape donc à lui seul tous les
 jours où le PC était éteint (règle R6). Au réveil, Airflow lance au plus deux
@@ -44,9 +44,15 @@ def chaine():
         if not lancer(client(), [nom]):
             raise RuntimeError(f"Le notebook {nom} a échoué, voir le détail au-dessus")
 
+    @task
+    def exporter():
+        from exporter_power_bi import main as copier
+        copier()  # fichiers lus par Power BI
+
     etapes = [telecharger(), deposer()]
     for nom in ("01_bronze", "02_silver", "03_gold", "04_qualite", "05_prevision"):
         etapes.append(notebook.override(task_id=nom[3:])(nom))
+    etapes.append(exporter())
     for avant, apres in zip(etapes, etapes[1:]):
         avant >> apres
 

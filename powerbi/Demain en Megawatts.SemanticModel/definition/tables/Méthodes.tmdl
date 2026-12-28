@@ -1,0 +1,31 @@
+table 'Méthodes'
+	lineageTag: d967df1d-0afe-55aa-93c8-1b52bac00c3d
+
+	column methode
+		dataType: string
+		isKey
+		lineageTag: e13bf0b9-cd39-55a7-b76a-abc99a439fdc
+		summarizeBy: none
+		sourceColumn: methode
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: b59ae7bb-8611-5eee-9fac-94f11c3185cb
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	partition methodes = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\methodes.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

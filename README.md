@@ -20,7 +20,7 @@ Le projet prévoit la consommation du lendemain, puis compare cette prévision �
 - [x] 7. Automatisation ([détails](docs/07_automatisation.md))
 - [x] 8. Modèle ([détails](docs/08_modele.md))
 - [x] 9. Évaluation ([détails](docs/09_evaluation.md))
-- [ ] 10. Tableau de bord Power BI
+- [x] 10. Tableau de bord Power BI ([détails](docs/10_power_bi.md))
 - [ ] 11. Documentation
 
 ## Installation (Windows)
