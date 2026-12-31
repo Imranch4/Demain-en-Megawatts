@@ -24,7 +24,7 @@ TACHES = [
     (6, "Contrôles de qualité qui arrêtent le traitement", "Doublons, trous, valeurs impossibles, données trop anciennes.\n\nTerminé quand : une erreur introduite exprès arrête le traitement.", False),
     (6, "Vérifier Silver par un calcul séparé", "Comparer Silver aux fichiers d'origine, sans passer par Spark.", False),
 
-    (7, "Créer le jeton Databricks pour Airflow", "À faire par une personne. Le jeton va seulement dans .env.\n\nTerminé quand : une requête simple lancée depuis Docker répond.", False),
+    (7, "Créer le jeton Databricks pour Airflow", "Le jeton va seulement dans .env.\n\nTerminé quand : une requête simple lancée depuis Docker répond.", False),
     (7, "Installer Airflow dans Docker, version légère", "Terminé quand : l'interface s'ouvre dans le navigateur et la mémoire utilisée est notée.", False),
     (7, "Écrire la chaîne quotidienne", "Télécharger, déposer, transformer, contrôler.\n\nTerminé quand : une exécution complète réussit.", False),
     (7, "Rattraper les jours où le PC était éteint", _R + "R6.\n\nTerminé quand : un jour sauté exprès est rattrapé, sans doublon.", False),
@@ -49,7 +49,7 @@ TACHES = [
 
     (11, "README final avec schéma, résultats et limites", "Dire que Spark n'est pas nécessaire à ce volume. Citer les sources.", False),
     (11, "Captures et vidéo de 2 minutes", "Vérifier qu'aucune information personnelle n'est visible.", False),
-    (11, "Rendre le dépôt public", "Décision de l'auteur, après contrôle de tout l'historique Git.", False),
+    (11, "Rendre le dépôt public", "Après contrôle de tout l'historique Git.", False),
 
     (99, "Version 2 : les 12 régions", "Seulement si toute la version 1 fonctionne.", False),
 ]

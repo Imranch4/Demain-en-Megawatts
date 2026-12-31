@@ -19,12 +19,12 @@ Chaque tâche est une **issue** GitHub : une fiche avec un titre, une descriptio
 
 Les numéros commencent à 5 : GitHub numérote ensemble les issues et les pull requests.
 
-## Les tâches qui demandent une personne
+## Les tâches en dehors du code
 
 | Tâche | Pourquoi |
 |---|---|
-| #17 Créer le jeton Databricks | Une clé d'accès est personnelle |
-| #38 Rendre le dépôt public | La décision engage son auteur |
+| #17 Créer le jeton Databricks | La clé est secrète : elle ne va jamais sur GitHub |
+| #38 Rendre le dépôt public | Tout l'historique devient visible |
 
 ## Les habitudes de travail
 
