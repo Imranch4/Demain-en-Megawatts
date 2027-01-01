@@ -60,11 +60,6 @@ Les réglages sont dans [modele_fige.json](../src/modele_fige.json) depuis le 28
 
 La première prévision réelle est celle du 29 décembre 2026. Elle a été calculée le 28 à 22 h 53, donc marquée en retard.
 
-## Limites
-
-- Les 24 et 25 décembre, le 1er mai et le retour des vacances de janvier font partie des plus grosses erreurs de l'essai 5, celui qui a été analysé. Le modèle a vu trop peu de jours de ce type.
-- En réel, la dernière consommation connue vient du temps réel, alors que le modèle a appris sur les données consolidées. L'effet sera mesuré par le suivi quotidien.
-
 ## Relancer le réglage
 
 ```powershell

@@ -62,11 +62,6 @@ La météo prévue 48 h avant n'explique pas les erreurs de janvier : elle annon
 
 Le modèle ne sera pas modifié pour améliorer ces chiffres (R14).
 
-## Les limites
-
-- Le test rejoue le passé avec la consommation consolidée. En vrai, le modèle reçoit le temps réel : le suivi quotidien dira si l'erreur est la même.
-- L'année 2026 est consolidée, pas encore définitive.
-- La correction de RTE est notre calcul, pas un chiffre de RTE. Son heure de prévision n'est pas connue.
-- La comparaison entre temps réel et consolidé (tâche #30) attend que RTE publie novembre 2026.
+La correction de RTE est un calcul du projet, pas un chiffre publié par RTE ([périmètre](perimetre.md)).
 
 Détail : [09_test_final.json](resultats/09_test_final.json).

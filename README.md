@@ -18,9 +18,9 @@ Test sur une année mise de côté, de novembre 2025 à octobre 2026 (8 754 heur
 | **RTE corrigé de son écart habituel** | **901 MW** | **1,78 %** |
 
 - **Le modèle est utile :** il se trompe 68,5 % de moins que la règle simple. La cible, fixée avant de voir les données, était de 20 %.
-- **RTE reste meilleur.** RTE brut et la consommation finale ne semblent pas se compter de la même façon. Une fois cet écart retiré, l'erreur du modèle est 22 % plus élevée que celle de RTE.
+- **Le modèle s'approche de RTE.** RTE brut et la consommation finale ne semblent pas se compter de la même façon. Une fois cet écart retiré, RTE reste devant : l'erreur du modèle est 22 % plus élevée.
 - **La marge annoncée est honnête :** la vraie valeur était dans la fourchette dans 83,6 % des cas, pour un objectif de 80 %.
-- **Il faut se méfier du grand froid :** sous 2 °C, l'erreur double (2 331 MW).
+- **Le prochain progrès à faire est le grand froid :** sous 2 °C, l'erreur double (2 331 MW), et la fourchette est juste 66 fois sur 100.
 
 Les règles étaient écrites avant le test, qui n'a donné qu'un seul résultat, gardé tel quel : [le détail](docs/09_evaluation.md).
 
@@ -62,7 +62,7 @@ flowchart LR
 
 **Outils :** Databricks Free Edition (PySpark, Delta, SQL), Airflow dans Docker, LightGBM, scikit-learn, MLflow, Power BI, GitHub Actions.
 
-**Spark n'est pas nécessaire pour ce volume.** Il y a environ 26 000 heures de données : un PC avec pandas suffirait. PySpark est utilisé pour travailler comme sur une plateforme d'entreprise.
+**Pourquoi Spark pour environ 26 000 heures de données ?** Pour travailler comme sur une plateforme d'entreprise.
 
 ## Comment les chiffres sont vérifiés
 
@@ -71,14 +71,12 @@ flowchart LR
 - **Dans la chaîne :** 12 contrôles bloquent en cas d'erreur. Six erreurs ont été ajoutées exprès, et toutes ont été détectées.
 - **Sur GitHub :** 31 tests se lancent à chaque modification. L'un d'eux échoue si le modèle figé change.
 
-## Les limites
+## Périmètre et suite
 
-- **Peu d'hivers pour apprendre :** la météo prévue 48 heures avant n'existe que depuis janvier 2024. Le modèle connaît mal le grand froid, les jours fériés et la rentrée de janvier.
-- **La fourchette est trop étroite dans ces cas-là :** elle contient la vraie valeur 66 fois sur 100 sous 2 °C, et 65 fois sur 100 les jours fériés.
-- **Le suivi en conditions réelles commence à peine.** La première prévision est celle du 29 décembre 2026. Les 7 jours de suite sans trou, prévus au départ, restent à prouver.
-- **Le test utilise les données corrigées par RTE.** Chaque jour, le modèle reçoit des données en temps réel, un peu différentes. L'effet n'est pas encore mesuré.
-- **La chaîne tourne sur un PC.** S'il est éteint à 12 h 15, la prévision part plus tard.
-- **Le modèle prévoit la France entière**, pas les régions. Il ne remplace pas une prévision officielle.
+- **Périmètre :** la France entière, heure par heure, pour le lendemain. Le suivi en conditions réelles a commencé le 29 décembre 2026.
+- **La suite :** sept jours de suivi sans trou, puis davantage d'hivers pour apprendre.
+
+Le détail est dans [Périmètre et suite](docs/perimetre.md).
 
 ## Relancer le projet (Windows)
 
@@ -97,7 +95,7 @@ La page « Qualité » demande aussi le réglage et le test ([étape 8](docs/08_
 
 ## La documentation
 
-[Préparation](docs/00_preparation.md) · [Besoin](docs/01_besoin.md) · [Faisabilité](docs/02_faisabilite.md) · [Règles](docs/03_cahier_des_charges.md) · [Architecture](docs/04_architecture.md) · [Organisation](docs/05_organisation.md) · [Données](docs/06_donnees.md) · [Automatisation](docs/07_automatisation.md) · [Modèle](docs/08_modele.md) · [Évaluation](docs/09_evaluation.md) · [Power BI](docs/10_power_bi.md) · [Vidéo](docs/11_video.md)
+[Préparation](docs/00_preparation.md) · [Besoin](docs/01_besoin.md) · [Faisabilité](docs/02_faisabilite.md) · [Règles](docs/03_cahier_des_charges.md) · [Architecture](docs/04_architecture.md) · [Organisation](docs/05_organisation.md) · [Données](docs/06_donnees.md) · [Automatisation](docs/07_automatisation.md) · [Modèle](docs/08_modele.md) · [Évaluation](docs/09_evaluation.md) · [Power BI](docs/10_power_bi.md) · [Vidéo](docs/11_video.md) · [Périmètre et suite](docs/perimetre.md)
 
 ## Données et mentions
 

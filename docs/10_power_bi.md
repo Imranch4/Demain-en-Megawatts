@@ -47,9 +47,3 @@ Les fichiers sont dans `C:/Users/Public/demain-en-megawatts`. Ce dossier n'est p
 La chaîne complète à huit tâches a réussi le 28 décembre 2026 en moins de 5 minutes, puis les 15 chiffres ont été vérifiés de nouveau avec les fichiers écrits par Airflow.
 
 Pour refaire la vérification, rapport ouvert : `.venv\Scripts\python outils\verifier_powerbi.py`. Il faut le serveur Power BI Modeling MCP de Microsoft sur le PC.
-
-## Limites
-
-- Le rapport s'ouvre sur ce PC. Il n'est pas publié en ligne.
-- « RTE corrigé » n'est pas encore calculé pour le suivi réel.
-- Les pourcentages s'affichent avec un point ou une virgule selon la langue de Power BI.
