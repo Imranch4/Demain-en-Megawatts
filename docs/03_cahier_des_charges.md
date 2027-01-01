@@ -65,14 +65,6 @@ Ces règles sont fixées avant de construire le modèle. Tout changement sera no
 | R19 | RTE est présenté de deux façons : **brut**, et **corrigé** de son écart habituel avec les données définitives. Cette correction est calculée par heure de la journée, sur les 12 derniers mois disponibles selon le délai de R13. |
 | R20 | Le résultat mis en avant est la comparaison avec RTE **corrigé**, la plus difficile pour notre modèle. |
 
-## Les limites acceptées
-
-- **Données d'hier.** Le test rejoue le passé avec la consommation consolidée. En vrai, à 12 h, seul le temps réel existe, et il se compte un peu autrement. Le test peut donc être un peu optimiste. Le suivi réel montrera l'effet.
-- **Heure de RTE.** L'heure à laquelle RTE fait sa prévision n'est pas connue. RTE peut disposer d'informations plus récentes que nous, ou l'inverse.
-- **Peu d'hivers.** Les données couvrent moins de trois ans : un froid exceptionnel peut être mal prévu.
-- **2026 est « consolidé », pas encore « définitif ».** Les valeurs peuvent encore changer un peu. Les fichiers utilisés pour le test seront gardés tels quels.
-- **Écart de RTE déjà vu.** L'étape 2 a montré l'erreur de RTE en 2025 et 2026. Notre modèle et la règle simple n'ont pas été mesurés sur ces années.
-
 ## Modifications
 
 | Date | Règle | Changement | Raison |

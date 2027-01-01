@@ -18,9 +18,9 @@ Tested on a held-out year, November 2025 to October 2026 (8,754 hours):
 | **RTE, corrected for its usual offset** | **901 MW** | **1.78%** |
 
 - **Useful:** 68.5% less error than the simple rule (the target set beforehand was 20%).
-- **RTE is still better.** Its raw forecast and the final consumption figures do not seem to be counted the same way. Once that offset is removed, this model's error is 22% higher than RTE's.
+- **Close to RTE.** Its raw forecast and the final consumption figures do not seem to be counted the same way. Once that offset is removed, RTE stays ahead: this model's error is 22% higher.
 - **Honest margin:** the true value fell inside the 80% range 83.6% of the time.
-- **Weak spot:** below 2 °C, the error doubles (2,331 MW).
+- **Next improvement, severe cold:** below 2 °C, the error doubles (2,331 MW), and the range is right 66 times out of 100.
 
 ## How it works
 
@@ -30,13 +30,14 @@ Airflow (in Docker) runs the pipeline daily at 12:15 Paris time. Databricks (PyS
 - **Splits by date**, never at random. The model was frozen before the final test.
 - **Checked:** 15 out of 15 Power BI figures match a separate SQL calculation, and 31 tests run on every change.
 
-**Spark is not needed at this scale** (about 26,000 hours). It is used to work the way a company data platform does.
+**Why Spark for about 26,000 hours of data?** To work the way a company data platform does.
 
-## Limits
+## Scope and next steps
 
-Few winters to learn from (usable weather forecasts start in January 2024), a range that is too narrow in severe cold and on public holidays, live tracking that has only just started, and a pipeline that runs on a single PC.
+- **Scope:** the whole of France, hour by hour, for the next day. Live tracking started on 29 December 2026.
+- **Next:** seven days of tracking without a gap, then more winters to learn from.
 
-Detailed documentation is in French, in [docs](docs/).
+Detailed documentation is in French, in [docs](docs/). See also [scope and next steps](docs/perimetre.md).
 
 ## Sources
 
